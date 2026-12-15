@@ -20,10 +20,17 @@
   // 2. Состояние приложения (сохраняется в localStorage)
   const STORAGE_KEY_DATE = "kl_birth_date_v2";
   const STORAGE_KEY_R12 = "kl_room12_unlocked_v2";
+  const STORAGE_KEY_ACT1 = "kl_level1_activation_unlocked_v1";
+  const STORAGE_KEY_CURRENT_LEVEL = "kl_current_level_v1";
+
+  const savedDate = localStorage.getItem(STORAGE_KEY_DATE);
+  const initialDate = savedDate !== null ? savedDate : (KL_CONFIG.defaultBirthDate || "");
 
   let state = {
-    birthDate: localStorage.getItem(STORAGE_KEY_DATE) || KL_CONFIG.defaultBirthDate,
+    birthDate: initialDate,
     room12Unlocked: localStorage.getItem(STORAGE_KEY_R12) === "true",
+    activationUnlocked: localStorage.getItem(STORAGE_KEY_ACT1) === "true",
+    currentLevel: parseInt(localStorage.getItem(STORAGE_KEY_CURRENT_LEVEL) || "0", 10),
     calculated: null
   };
 
@@ -38,12 +45,15 @@
 
   // Расчёт всех Комнат по дате формата YYYY-MM-DD
   function calculateHouse(isoDate) {
+    if (!isoDate || typeof isoDate !== "string") return null;
     const parts = isoDate.split("-");
     if (parts.length !== 3) return null;
 
     const yearStr = parts[0];
     const month = parseInt(parts[1], 10);
     const day = parseInt(parts[2], 10);
+
+    if (!yearStr || isNaN(month) || isNaN(day)) return null;
 
     const yearDigitsSum = yearStr
       .split("")
@@ -88,10 +98,13 @@
   function showScreen(screenId) {
     screens.forEach((s) => s.classList.toggle("active", s.id === screenId));
 
-    // Подсвечиваем активную кнопку в нижней панели (если экран относится к ней)
     navButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.target === screenId);
     });
+
+    if (screenId === "screen-path") {
+      renderPathLevels();
+    }
 
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -103,14 +116,114 @@
   });
 
   document.querySelectorAll("[data-action='open-house']").forEach((el) => {
-    el.addEventListener("click", () => showScreen("screen-house"));
+    el.addEventListener("click", () => {
+      setCurrentLevel(0);
+      showScreen("screen-house");
+    });
   });
 
   document.querySelectorAll("[data-action='open-portal']").forEach((el) => {
-    el.addEventListener("click", () => showScreen("screen-portal"));
+    el.addEventListener("click", () => {
+      closeModal("modal-activation-code");
+      showScreen("screen-portal");
+    });
   });
 
-  // 5. Рендер Экрана 3 (Архитектура Дома)
+  // 5. Состояние уровней на экране «Путь» (0 — Исходник, 1 — Активация)
+  const pathStatusEl = document.getElementById("path-current-status") || document.getElementById("path-status-label");
+  const levelCards = document.querySelectorAll("[data-level]");
+  const level0Card = document.querySelector("[data-level='0']");
+  const level1Card = document.querySelector("[data-level='1']");
+
+  function setCurrentLevel(levelNum) {
+    state.currentLevel = levelNum;
+    localStorage.setItem(STORAGE_KEY_CURRENT_LEVEL, String(levelNum));
+    renderPathLevels();
+  }
+
+  function updateLevelCardVisual(card, levelNum) {
+    if (!card) return;
+    const isCurrent = state.currentLevel === levelNum;
+    const isUnlocked = levelNum === 0 || (levelNum === 1 && state.activationUnlocked);
+
+    card.classList.toggle("is-current", isCurrent);
+    card.classList.toggle("is-active-frame", isCurrent);
+    card.classList.toggle("is-unlocked", !isCurrent && isUnlocked);
+    card.classList.toggle("is-open-frame", !isCurrent && isUnlocked);
+
+    const badge = card.querySelector("[data-level-badge], .level-status-badge, .level-badge");
+    if (badge) {
+      if (isCurrent) {
+        badge.textContent = "Ты здесь";
+      } else if (isUnlocked) {
+        badge.textContent = "Открыт";
+      }
+    }
+  }
+
+  function renderPathLevels() {
+    updateLevelCardVisual(level0Card, 0);
+    updateLevelCardVisual(level1Card, 1);
+
+    if (pathStatusEl) {
+      if (state.currentLevel === 1 && state.activationUnlocked) {
+        pathStatusEl.textContent = "Уровень 1 • Активация";
+      } else {
+        pathStatusEl.textContent = "Уровень 0 • Исходник — вход в Пространство KL";
+      }
+    }
+  }
+
+  levelCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const lvl = parseInt(card.dataset.level, 10);
+      if (lvl === 0) {
+        setCurrentLevel(0);
+        showScreen("screen-house");
+      } else if (lvl === 1) {
+        if (state.activationUnlocked) {
+          setCurrentLevel(1);
+          const activationScreen = document.getElementById("screen-activation");
+          if (activationScreen) {
+            showScreen("screen-activation");
+          } else {
+            showScreen("screen-portal");
+          }
+        } else {
+          const codeInput = document.getElementById("activation-code-input");
+          const errorEl = document.getElementById("activation-code-error");
+          if (codeInput) codeInput.value = "";
+          if (errorEl) errorEl.textContent = "";
+          openModal("modal-activation-code");
+        }
+      }
+    });
+  });
+
+  const btnUnlockActivation = document.getElementById("btn-unlock-activation");
+  if (btnUnlockActivation) {
+    btnUnlockActivation.addEventListener("click", () => {
+      const codeInput = document.getElementById("activation-code-input");
+      const errorEl = document.getElementById("activation-code-error");
+      const entered = codeInput ? codeInput.value.trim().toUpperCase() : "";
+      const expected = (KL_CONFIG.activationAccessCode || "KL1").toUpperCase();
+
+      if (entered && entered === expected) {
+        state.activationUnlocked = true;
+        localStorage.setItem(STORAGE_KEY_ACT1, "true");
+        setCurrentLevel(1);
+        closeModal("modal-activation-code");
+        const activationScreen = document.getElementById("screen-activation");
+        if (activationScreen) {
+          showScreen("screen-activation");
+        }
+      } else if (errorEl) {
+        errorEl.textContent = "Неверный код. Проверь сообщение от LiKo.";
+      }
+    });
+  }
+
+  // 6. Рендер Экрана 3 (Архитектура Дома)
   const dateInput = document.getElementById("birth-date-input");
   const displayDateEl = document.getElementById("display-birth-date");
   const mainRoomsGrid = document.getElementById("main-rooms-grid");
@@ -118,101 +231,141 @@
   const room12Lock = document.getElementById("room-12-lock");
   const room12Title = document.getElementById("room-12-title");
   const room12Sub = document.getElementById("room-12-sub");
+  const houseResultEl =
+    document.getElementById("house-result") ||
+    document.getElementById("house-calculated-wrap") ||
+    document.getElementById("house-architecture-body");
 
-  function renderHouse() {
-    state.calculated = calculateHouse(state.birthDate);
-    if (!state.calculated) return;
-
-    dateInput.value = state.birthDate;
-    displayDateEl.textContent = state.calculated.formattedDate;
-
-    // Рендер 6 открытых комнат
-    mainRoomsGrid.innerHTML = "";
-    MAIN_FLOOR_ROOMS.forEach((room) => {
-      const keyNum = state.calculated[room.code];
-      const keyData = KL_BASE_KEYS[keyNum];
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "room-open-tile";
-      btn.innerHTML = `
-        <div class="room-tile-top">
-          <div>
-            <div class="room-num">КОМНАТА ${room.num}</div>
-            <div class="room-title">${room.name}</div>
-          </div>
-          <div class="room-key-badge">
-            <div class="room-roman">${keyData.roman}</div>
-            <div class="room-key-name">${keyData.name}</div>
-          </div>
-        </div>
-        <div class="room-desc">${room.desc}</div>
-      `;
-
-      btn.addEventListener("click", () => {
-        openKeyModal(keyNum, `КОМНАТА ${room.num} • ${room.name}`, false);
-      });
-
-      mainRoomsGrid.appendChild(btn);
-    });
-
-    // Обновление состояния Комнаты 12 • Бафф
-    if (state.room12Unlocked) {
-      const k12Data = KL_BASE_KEYS[state.calculated.k12];
-      room12Tile.classList.add("unlocked");
-      room12Lock.style.display = "none";
-      room12Title.innerHTML = `<span class="text-lime">${k12Data.roman}</span> • 12 БАФФ`;
-      room12Sub.textContent = k12Data.name;
-    } else {
-      room12Tile.classList.remove("unlocked");
-      room12Lock.style.display = "inline-block";
-      room12Title.textContent = "12 БАФФ";
-      room12Sub.textContent = "БОНУС КАПСУЛЫ";
+  function setHouseBuiltVisibility(isBuilt) {
+    if (houseResultEl) {
+      houseResultEl.style.display = isBuilt ? "" : "none";
+      houseResultEl.classList.toggle("hidden", !isBuilt);
     }
   }
 
-  document.getElementById("btn-build-house").addEventListener("click", () => {
-    if (!dateInput.value) return;
-    state.birthDate = dateInput.value;
-    localStorage.setItem(STORAGE_KEY_DATE, state.birthDate);
-    renderHouse();
-    renderKeyBox();
-  });
-
-  // Клик по Комнате 12 • Бафф
-  room12Tile.addEventListener("click", () => {
-    if (state.room12Unlocked && state.calculated) {
-      openKeyModal(state.calculated.k12, ROOM_12_CONFIG.roomTitle, true);
-    } else {
-      document.getElementById("room12-code-input").value = "";
-      document.getElementById("room12-error").textContent = "";
-      openModal("modal-room12");
+  function renderHouse() {
+    if (dateInput) {
+      dateInput.value = state.birthDate || "";
     }
-  });
 
-  // Проверка секретного кода Комнаты 12 (KL12)
-  document.getElementById("btn-unlock-room12").addEventListener("click", () => {
-    const inputVal = document.getElementById("room12-code-input").value.trim().toUpperCase();
-    const errorEl = document.getElementById("room12-error");
+    state.calculated = calculateHouse(state.birthDate);
+    if (!state.calculated) {
+      setHouseBuiltVisibility(false);
+      if (displayDateEl) {
+        displayDateEl.textContent = "";
+      }
+      if (mainRoomsGrid) {
+        mainRoomsGrid.innerHTML = "";
+      }
+      return;
+    }
 
-    if (inputVal === ROOM_12_CONFIG.secretCode.toUpperCase()) {
-      state.room12Unlocked = true;
-      localStorage.setItem(STORAGE_KEY_R12, "true");
-      closeModal("modal-room12");
+    setHouseBuiltVisibility(true);
+
+    if (displayDateEl) {
+      displayDateEl.textContent = state.calculated.formattedDate;
+    }
+
+    // Рендер 6 открытых комнат
+    if (mainRoomsGrid) {
+      mainRoomsGrid.innerHTML = "";
+      MAIN_FLOOR_ROOMS.forEach((room) => {
+        const keyNum = state.calculated[room.code];
+        const keyData = KL_BASE_KEYS[keyNum];
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "room-open-tile";
+        btn.innerHTML = `
+          <div class="room-tile-top">
+            <div>
+              <div class="room-num">КОМНАТА ${room.num}</div>
+              <div class="room-title">${room.name}</div>
+            </div>
+            <div class="room-key-badge">
+              <div class="room-roman">${keyData.roman}</div>
+              <div class="room-key-name">${keyData.name}</div>
+            </div>
+          </div>
+          <div class="room-desc">${room.desc}</div>
+        `;
+
+        btn.addEventListener("click", () => {
+          openKeyModal(keyNum, `КОМНАТА ${room.num} • ${room.name}`, false);
+        });
+
+        mainRoomsGrid.appendChild(btn);
+      });
+    }
+
+    // Обновление состояния Комнаты 12 • Бафф
+    if (state.room12Unlocked && room12Tile) {
+      const k12Data = KL_BASE_KEYS[state.calculated.k12];
+      room12Tile.classList.add("unlocked");
+      if (room12Lock) room12Lock.style.display = "none";
+      if (room12Title) room12Title.innerHTML = `<span class="text-lime">${k12Data.roman}</span> • 12 БАФФ`;
+      if (room12Sub) room12Sub.textContent = k12Data.name;
+    } else if (room12Tile) {
+      room12Tile.classList.remove("unlocked");
+      if (room12Lock) room12Lock.style.display = "inline-block";
+      if (room12Title) room12Title.textContent = "12 БАФФ";
+      if (room12Sub) room12Sub.textContent = "БОНУС КАПСУЛЫ";
+    }
+  }
+
+  const btnBuildHouse = document.getElementById("btn-build-house");
+  if (btnBuildHouse) {
+    btnBuildHouse.addEventListener("click", () => {
+      if (!dateInput || !dateInput.value) return;
+      state.birthDate = dateInput.value;
+      localStorage.setItem(STORAGE_KEY_DATE, state.birthDate);
       renderHouse();
       renderKeyBox();
-      if (state.calculated) {
-        openKeyModal(state.calculated.k12, ROOM_12_CONFIG.roomTitle, true);
-      }
-    } else {
-      errorEl.textContent = "Неверный код. Проверь сообщение от LiKo в чате.";
-    }
-  });
+    });
+  }
 
-  // 6. Рендер Экрана 5 (Key Box • 22 Ключа)
+  // Клик по Комнате 12 • Бафф
+  if (room12Tile) {
+    room12Tile.addEventListener("click", () => {
+      if (state.room12Unlocked && state.calculated) {
+        openKeyModal(state.calculated.k12, ROOM_12_CONFIG.roomTitle, true);
+      } else {
+        const r12Input = document.getElementById("room12-code-input");
+        const r12Err = document.getElementById("room12-error");
+        if (r12Input) r12Input.value = "";
+        if (r12Err) r12Err.textContent = "";
+        openModal("modal-room12");
+      }
+    });
+  }
+
+  // Проверка секретного кода Комнаты 12 (KL12)
+  const btnUnlockRoom12 = document.getElementById("btn-unlock-room12");
+  if (btnUnlockRoom12) {
+    btnUnlockRoom12.addEventListener("click", () => {
+      const inputVal = document.getElementById("room12-code-input").value.trim().toUpperCase();
+      const errorEl = document.getElementById("room12-error");
+
+      if (inputVal === ROOM_12_CONFIG.secretCode.toUpperCase()) {
+        state.room12Unlocked = true;
+        localStorage.setItem(STORAGE_KEY_R12, "true");
+        closeModal("modal-room12");
+        renderHouse();
+        renderKeyBox();
+        if (state.calculated) {
+          openKeyModal(state.calculated.k12, ROOM_12_CONFIG.roomTitle, true);
+        }
+      } else {
+        errorEl.textContent = "Неверный код. Проверь сообщение от LiKo в чате.";
+      }
+    });
+  }
+
+  // 7. Рендер Экрана 5 (Key Box • 22 Ключа)
   const keyboxGrid = document.getElementById("keybox-grid");
 
   function renderKeyBox() {
+    if (!keyboxGrid) return;
     keyboxGrid.innerHTML = "";
     const personalSet = state.calculated ? state.calculated.personalKeys : new Set();
 
@@ -239,7 +392,7 @@
     }
   }
 
-  // 7. Модальные окна (Правила, Комната 12, Карточка Ключа)
+  // 8. Модальные окна (Правила, Комната 12, Код Активации, Карточка Ключа)
   function openModal(modalId) {
     const el = document.getElementById(modalId);
     if (el) {
@@ -273,6 +426,7 @@
   // Правила игры
   function renderRules() {
     const body = document.getElementById("rules-modal-body");
+    if (!body) return;
     body.innerHTML = KL_RULES.map(
       (rule) => `
       <div class="info-block">
@@ -283,9 +437,12 @@
     ).join("");
   }
 
-  document.getElementById("btn-open-rules").addEventListener("click", () => {
-    openModal("modal-rules");
-  });
+  const btnOpenRules = document.getElementById("btn-open-rules");
+  if (btnOpenRules) {
+    btnOpenRules.addEventListener("click", () => {
+      openModal("modal-rules");
+    });
+  }
 
   // Карточка Ключа
   function openKeyModal(keyNumber, contextText, isRoom12) {
@@ -313,7 +470,7 @@
         <div class="info-block-title">ДЛЯ ЧЕГО ТЕБЕ ДАН КЛЮЧ</div>
         <ul class="key-purpose-list">${purposeItems}</ul>
         <div class="key-feature-line">
-          <span class="text-cyan">Фича ключа:</span> <span class="text-lime">${data.feature}</span>
+          <strong class="text-cyan">Фича ключа:</strong> <span class="key-feature-desc">${data.feature}</span>
         </div>
       </div>
 
@@ -326,18 +483,22 @@
     openModal("modal-key");
   }
 
-  // 8. Оплата Активации (прямой переход на Lava.top без сброса на главную)
-  document.getElementById("btn-pay-activation").addEventListener("click", () => {
-    const url = KL_CONFIG.activationPaymentUrl;
-    if (tg && typeof tg.openLink === "function") {
-      tg.openLink(url);
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-  });
+  // 9. Оплата Активации (прямой переход на Lava.top без сброса на главную)
+  const btnPayActivation = document.getElementById("btn-pay-activation");
+  if (btnPayActivation) {
+    btnPayActivation.addEventListener("click", () => {
+      const url = KL_CONFIG.activationPaymentUrl;
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+  }
 
   // Первичный рендер
   renderRules();
+  renderPathLevels();
   renderHouse();
   renderKeyBox();
 })();

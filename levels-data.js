@@ -2,7 +2,8 @@
 
 const KL_CONFIG = {
   activationPaymentUrl: "https://app.lava.top/products/4d173f48-af91-4e0f-b68f-700e215d60c8",
-  defaultBirthDate: "2026-12-08"
+  activationAccessCode: "KL1",
+  defaultBirthDate: ""
 };
 
 // 6 правил игры в модальном окне «Правила игры и экономика iLIKO»
@@ -57,7 +58,7 @@ const MAIN_FLOOR_ROOMS = [
     num: 4,
     code: "k4",
     name: "ТАЙНИК",
-    desc: "скрытые страхи и ограничения, которые становятся силой после калибровки"
+    desc: "скрытые страхи / ограничения, становятся силой после калибровки"
   },
   {
     num: 5,
