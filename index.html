@@ -2,118 +2,181 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Код Личности | KL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Код Личности | KL — Исходник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <!-- ================= ЭКРАН 1: ПУТЬ ================= -->
+  <div class="app-shell">
+    <!-- ==================== ЭКРАН 1: ПУТЬ ==================== -->
     <main id="screen-path" class="screen active">
-      <header class="path-header">
-        <p class="universe-whisper">Вселенная больше игрового поля. Продолжение за даном Архитектора.</p>
+      <header class="screen-header">
+        <div class="universe-whisper">
+          <div>Вселенная больше игрового поля.</div>
+          <div>Продолжение за даном Архитектора.</div>
+        </div>
         <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
-        <h1 class="screen-title path-main-title">ПУТЬ АВТОРА KL</h1>
-        <p class="screen-subtitle">Цель игры — стать Автором своей реальности</p>
-        <div class="status-bar-cyan">Уровень 0 • Исходник — вход в Пространство KL</div>
+        <p class="screen-subtitle">Уровень 0 • Исходник — вход в Пространство KL</p>
       </header>
 
       <!-- Резиденция KL -->
-      <section class="card residence-card">
+      <div class="card card-residence locked">
         <div class="residence-title">РЕЗИДЕНЦИЯ KL</div>
         <div class="residence-sub">Высший дан: Архитектор KL • Вход только прошедшим Путь</div>
-      </section>
+      </div>
 
-      <!-- Уровень 0: Исходник -->
-      <section id="card-level-0" class="card level-card level-active" data-level="0">
-        <div class="level-top">
-          <h2 class="level-name">0. ИСХОДНИК</h2>
-          <span id="badge-level-0" class="status-badge badge-lime">Ты здесь</span>
+      <!-- Уровни 0-4 -->
+      <section class="levels-stack">
+        <!-- Уровень 0 -->
+        <button type="button" class="card level-card level-active clickable" data-action="open-house">
+          <div class="level-top">
+            <span class="level-name text-lime">0. ИСХОДНИК</span>
+            <span class="status-badge badge-here">Ты здесь</span>
+          </div>
+          <div class="level-meta">Бесплатно • Дан: Инициат KL</div>
+          <div class="level-desc">Код считан и находится в режиме ожидания. Активировать — один переход.</div>
+        </button>
+
+        <!-- Уровень 1 -->
+        <button type="button" class="card level-card level-available clickable" data-action="open-portal">
+          <div class="level-top">
+            <span class="level-name">1. АКТИВАЦИЯ</span>
+            <span class="status-badge badge-open">Доступен</span>
+          </div>
+          <div class="level-meta">1 111 ₽ • Дан: Декодер KL</div>
+          <div class="level-desc">Первый слой кода открыт. Полные сочетания ключей — впереди.</div>
+        </button>
+
+        <!-- Уровень 2 -->
+        <div class="card level-card locked">
+          <div class="level-top">
+            <span class="level-name"><span class="lock-icon" aria-hidden="true"></span>2. ИНТЕГРАЦИЯ</span>
+            <span class="status-badge badge-locked">После Активации</span>
+          </div>
+          <div class="level-meta">5 555 ₽ • Дан: Аркант KL</div>
+          <div class="level-desc">Ты собрала систему кода. Запускай её через Калибровку.</div>
         </div>
-        <div class="level-meta">Бесплатно • Дан: Инициат KL</div>
-        <p class="level-desc">Код считан и находится в режиме ожидания. Активировать — один переход.</p>
-      </section>
 
-      <!-- Уровень 1: Активация -->
-      <section id="card-level-1" class="card level-card level-available" data-level="1">
-        <div class="level-top">
-          <h2 class="level-name">1. АКТИВАЦИЯ</h2>
-          <span id="badge-level-1" class="status-badge badge-cyan">Доступен</span>
+        <!-- Уровень 3 -->
+        <div class="card level-card locked">
+          <div class="level-top">
+            <span class="level-name"><span class="lock-icon" aria-hidden="true"></span>3. КАЛИБРОВКА</span>
+            <span class="status-badge badge-locked">После Интеграции</span>
+          </div>
+          <div class="level-meta">11 111 ₽ • Дан: Адепт KL</div>
+          <div class="level-desc">Код в единстве — покажи миру его уникальность.</div>
         </div>
-        <div class="level-meta">1 111 ₽ • Дан: Декодер KL</div>
-        <p class="level-desc">Первый слой кода открыт. Полные сочетания ключей — впереди.</p>
-      </section>
 
-      <!-- Уровень 2: Интеграция -->
-      <section class="card level-card level-locked">
-        <div class="level-top">
-          <h2 class="level-name"><span class="lock-icon">🔒</span> 2. ИНТЕГРАЦИЯ</h2>
-          <span class="status-badge badge-muted">После Активации</span>
+        <!-- Уровень 4 -->
+        <div class="card level-card locked">
+          <div class="level-top">
+            <span class="level-name"><span class="lock-icon" aria-hidden="true"></span>4. РЕАЛИЗАЦИЯ</span>
+            <span class="status-badge badge-locked">В разработке</span>
+          </div>
+          <div class="level-meta">55 555 ₽ • Дан: Автор KL (+ 1 мес. Резиденции в дар)</div>
+          <div class="level-desc">Ты — Автор своей реальности. До вершины один шаг.</div>
         </div>
-        <div class="level-meta">5 555 ₽ • Дан: Аркант KL</div>
-        <p class="level-desc">Ты собрала систему кода. Запускай её через Калибровку.</p>
       </section>
 
-      <!-- Уровень 3: Калибровка -->
-      <section class="card level-card level-locked">
-        <div class="level-top">
-          <h2 class="level-name"><span class="lock-icon">🔒</span> 3. КАЛИБРОВКА</h2>
-          <span class="status-badge badge-muted">После Интеграции</span>
-        </div>
-        <div class="level-meta">11 111 ₽ • Дан: Адепт KL</div>
-        <p class="level-desc">Код в единстве — покажи миру его уникальность.</p>
-      </section>
-
-      <!-- Уровень 4: Реализация -->
-      <section class="card level-card level-locked">
-        <div class="level-top">
-          <h2 class="level-name"><span class="lock-icon">🔒</span> 4. РЕАЛИЗАЦИЯ</h2>
-          <span class="status-badge badge-muted">В разработке</span>
-        </div>
-        <div class="level-meta">55 555 ₽ • Дан: Автор KL (+ 1 мес. Резиденции в дар)</div>
-        <p class="level-desc">Ты — Автор своей реальности. До вершины один шаг.</p>
-      </section>
-
-      <!-- Ветки после Реализации -->
-      <section class="two-col-grid">
-        <div class="card branch-card">
+      <!-- Будущие ветки 2x2 -->
+      <section class="branches-grid">
+        <div class="card branch-card dashed locked">
           <div class="branch-title">БИЗНЕС-КОД</div>
-          <p class="branch-desc">Ветка «Деньги» • откроется после Реализации</p>
+          <div class="branch-desc">Ветка «Деньги» • откроется после Реализации</div>
         </div>
-        <div class="card branch-card">
+
+        <div class="card branch-card dashed locked">
           <div class="branch-title">КОД ОТНОШЕНИЙ</div>
-          <p class="branch-desc">Ветка «Точка Контакта» • откроется после Реализации</p>
+          <div class="branch-desc">Ветка «Точка Контакта» • откроется после Реализации</div>
+        </div>
+
+        <div class="card branch-card secret-branch locked">
+          <div class="glitch-bg" aria-hidden="true">
+            <div class="glitch-track">
+              <span>0xKL // SECTOR_01 // ENCRYPTED // 22-XI-IV // SEALED //</span>
+              <span>NODE_ALPHA // ACCESS_DENIED // HASH_78E825 // 0xKL //</span>
+            </div>
+          </div>
+          <div class="secret-branch-content">
+            <div class="branch-title"><span class="lock-icon" aria-hidden="true"></span>ЗАСЕКРЕЧЕНО</div>
+            <div class="branch-desc">Сектор Вселенной KL</div>
+          </div>
+        </div>
+
+        <div class="card branch-card secret-branch locked">
+          <div class="glitch-bg" aria-hidden="true">
+            <div class="glitch-track reverse">
+              <span>0xKL // SECTOR_02 // QUANTUM_LOCK // XVII-X // SEALED //</span>
+              <span>NODE_OMEGA // UNIVERSE_KL // HASH_00FFFF // 0xKL //</span>
+            </div>
+          </div>
+          <div class="secret-branch-content">
+            <div class="branch-title"><span class="lock-icon" aria-hidden="true"></span>ЗАСЕКРЕЧЕНО</div>
+            <div class="branch-desc">Сектор Вселенной KL</div>
+          </div>
         </div>
       </section>
 
-      <!-- Две карточки ЗАСЕКРЕЧЕНО -->
-      <section class="two-col-grid secret-sectors-grid">
-        <div class="secret-sector-card" aria-hidden="true">
-          <div class="matrix-bg" data-matrix="sector"></div>
-          <div class="secret-sector-center">
-            <div class="secret-sector-title"><span class="sector-lock">🔒</span> ЗАСЕКРЕЧЕНО</div>
-            <div class="secret-sector-sub">Сектор Вселенной KL</div>
-          </div>
+      <!-- Нижняя плашка ПУТЬ АВТОРА KL + компактная кнопка правил -->
+      <section class="card path-footer-card">
+        <div class="path-author-title">ПУТЬ АВТОРА KL</div>
+        <div class="path-author-goal">Цель игры — стать Автором своей реальности</div>
+        <button type="button" class="btn-rules-compact" id="btn-open-rules">
+          Правила игры и экономика iLIKO
+        </button>
+      </section>
+    </main>
+
+    <!-- ==================== ЭКРАН 2: ЯЗЫК ДОМА ==================== -->
+    <main id="screen-language" class="screen">
+      <header class="screen-header">
+        <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
+        <h1 class="screen-title">Язык Дома</h1>
+        <p class="screen-subtitle">Как читать свой код в Пространстве KL</p>
+      </header>
+
+      <section class="lang-grid">
+        <div class="card lang-card">
+          <div class="lang-card-title">ШИФР ДОМА</div>
+          <div class="lang-card-text">Арабские цифры — номера комнат, римские — твои Ключи.</div>
         </div>
-        <div class="secret-sector-card" aria-hidden="true">
-          <div class="matrix-bg" data-matrix="sector"></div>
-          <div class="secret-sector-center">
-            <div class="secret-sector-title"><span class="sector-lock">🔒</span> ЗАСЕКРЕЧЕНО</div>
-            <div class="secret-sector-sub">Сектор Вселенной KL</div>
-          </div>
+
+        <div class="card lang-card">
+          <div class="lang-card-title">НАЗНАЧЕНИЕ</div>
+          <div class="lang-card-text">Для чего ключ дан: три главных шага твоего роста.</div>
+        </div>
+
+        <div class="card lang-card">
+          <div class="lang-card-title">В ЕДИНСТВЕ</div>
+          <div class="lang-card-text">Сила ключа в синхроне с ним — твоё естественное проявление в ресурсе.</div>
+        </div>
+
+        <div class="card lang-card">
+          <div class="lang-card-title">В СОПРОТИВЛЕНИИ</div>
+          <div class="lang-card-text">Искажение ключа: избыток или дефицит энергии, требующий калибровки.</div>
+        </div>
+
+        <div class="card lang-card">
+          <div class="lang-card-title">ФОРМУЛА</div>
+          <div class="lang-card-text">Ядро ключа: короткая строка-суть, его внутренняя программа.</div>
+        </div>
+
+        <div class="card lang-card">
+          <div class="lang-card-title">СУПЕРСИЛЫ</div>
+          <div class="lang-card-text">Три слова: конкретные дары и сильные стороны, которые открывает ключ.</div>
         </div>
       </section>
 
-      <!-- Нижняя кнопка правил -->
-      <div class="path-footer-action">
-        <button id="btn-open-rules" class="btn-outline-cyan">Правила игры и экономика iLIKO</button>
+      <div class="card lang-bottom-note">
+        Ты дома. Код Личности — Дом, собранный по твоей дате рождения. Его ключи уже у тебя в руках.
       </div>
     </main>
 
-    <!-- ================= ЭКРАН 2: АРХИТЕКТУРА ТВОЕГО ДОМА (УРОВЕНЬ 0) ================= -->
+    <!-- ==================== ЭКРАН 3: АРХИТЕКТУРА ТВОЕГО ДОМА ==================== -->
     <main id="screen-house" class="screen">
       <header class="screen-header">
         <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
@@ -121,264 +184,180 @@
         <p class="screen-subtitle">Рассчитай базовую связку Ключей и создай Первый Артефакт</p>
       </header>
 
-      <!-- Ввод даты рождения -->
-      <section class="card dob-card">
-        <label for="dob-input" class="input-label">ВВЕДИ ДАТУ РОЖДЕНИЯ</label>
-        <div class="dob-row">
-          <input type="date" id="dob-input" class="dob-input" />
-          <button id="btn-build-house" class="btn-lime">Построить</button>
+      <!-- Ввод даты -->
+      <section class="card date-box">
+        <label for="birth-date-input" class="date-label">ВВЕДИ ДАТУ РОЖДЕНИЯ</label>
+        <div class="date-controls">
+          <input type="date" id="birth-date-input" class="date-input" max="2099-12-31" />
+          <button type="button" id="btn-build-house" class="btn-lime">Построить</button>
         </div>
       </section>
 
-      <!-- Контейнер Дома (скрыт до нажатия Построить) -->
-      <div id="house-result-container" class="house-result hidden">
-        <!-- Полоса Первого Артефакта -->
-        <div class="card artifact-bar">
-          <div>Первый Артефакт: <span id="artifact-date-display" class="text-lime">—</span></div>
-          <div class="text-cyan">Уровень 0 • Исходник KL</div>
+      <!-- Инфо-полоска Артефакта -->
+      <div class="card artifact-bar">
+        <div class="artifact-date">Первый Артефакт: <span id="display-birth-date" class="text-lime">—</span></div>
+        <div class="artifact-level">Уровень 0 • Исходник KL</div>
+      </div>
+
+      <!-- Архитектура этажей -->
+      <div class="house-structure">
+        <!-- Крыша -->
+        <div class="house-roof" aria-hidden="true">
+          <svg viewBox="0 0 360 28" preserveAspectRatio="none">
+            <polyline points="2,26 180,3 358,26" fill="none" stroke="rgba(0, 255, 255, 0.45)" stroke-width="1.5"/>
+          </svg>
         </div>
 
-        <!-- МАНСАРДНЫЙ ЭТАЖ -->
-        <section class="attic-wrapper">
-          <svg class="attic-roof-svg" viewBox="0 0 360 34" preserveAspectRatio="none">
-            <polyline points="2,32 180,3 358,32" fill="none" stroke="#00FFFF" stroke-width="1.5" stroke-opacity="0.65" />
-          </svg>
-          <div class="card attic-card">
-            <div class="attic-header">
-              <div class="floor-title text-cyan">МАНСАРДНЫЙ ЭТАЖ</div>
-              <span class="floor-pill">Уровень 4 • Реализация</span>
+        <!-- Мансардный этаж -->
+        <section class="card floor-box">
+          <div class="floor-header center">
+            <div class="floor-title">МАНСАРДНЫЙ ЭТАЖ</div>
+            <div class="floor-sub">Уровень 4 • Реализация</div>
+          </div>
+          <div class="rooms-row-2">
+            <div class="room-locked-tile">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">13 КОД-ИН</div>
             </div>
-            <div class="two-col-grid attic-rooms">
-              <div class="locked-room-box compact-room">
-                <div class="room-lock">🔒</div>
-                <div class="locked-room-label">13 КОД-ИН</div>
-              </div>
-              <div class="locked-room-box compact-room">
-                <div class="room-lock">🔒</div>
-                <div class="locked-room-label">14 ИНТЕРФЕЙС</div>
-              </div>
+            <div class="room-locked-tile">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">14 ИНТЕРФЕЙС</div>
             </div>
           </div>
         </section>
 
-        <!-- ОСНОВНОЙ ЭТАЖ -->
-        <section class="card main-floor-card">
-          <div class="floor-header-row">
-            <div class="floor-title text-cyan">ОСНОВНОЙ ЭТАЖ</div>
-            <div class="hint-pill">Нажми на комнату, чтобы открыть Ключ</div>
+        <!-- Основной этаж -->
+        <section class="card floor-box main-floor">
+          <div class="floor-header split">
+            <div class="floor-title">ОСНОВНОЙ ЭТАЖ</div>
+            <div class="floor-hint-pill">Нажми на комнату, чтобы открыть Ключ</div>
           </div>
 
-          <div class="rooms-grid">
-            <!-- Комната 1 -->
-            <div class="room-card" data-room="1">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 1</div>
-                  <div class="room-name">ФУНДАМЕНТ</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-1-roman" class="room-roman">—</div>
-                  <div id="room-1-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">основа твоего дома: ядро личности, твоя опора</p>
+          <div class="rooms-grid-main" id="main-rooms-grid">
+            <!-- Заполняется из app.js (Комнаты 1-6) -->
+          </div>
+
+          <div class="rooms-row-3">
+            <div class="room-locked-tile compact">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">7 ЗАМЫСЕЛ</div>
+              <div class="room-locked-sub">УРОВЕНЬ 2</div>
             </div>
 
-            <!-- Комната 2 -->
-            <div class="room-card" data-room="2">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 2</div>
-                  <div class="room-name">РОСТ</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-2-roman" class="room-roman">—</div>
-                  <div id="room-2-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">твоё развитие как личности: главные уроки и становление</p>
+            <div class="room-locked-tile compact">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">8 КОМПЕТЕНЦИЯ</div>
+              <div class="room-locked-sub">УРОВЕНЬ 2</div>
             </div>
 
-            <!-- Комната 3 -->
-            <div class="room-card" data-room="3">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 3</div>
-                  <div class="room-name">ПРОГРЕСС</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-3-roman" class="room-roman">—</div>
-                  <div id="room-3-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">во что вырастает твой путь: видимость, результат, след в мире</p>
-            </div>
+            <!-- Комната 12 • Бафф (кликабельна) -->
+            <button type="button" id="room-12-tile" class="room-locked-tile compact room-12-btn">
+              <span class="lock-icon" id="room-12-lock" aria-hidden="true"></span>
+              <div class="room-locked-name" id="room-12-title">12 БАФФ</div>
+              <div class="room-locked-sub" id="room-12-sub">БОНУС КАПСУЛЫ</div>
+            </button>
+          </div>
+        </section>
 
-            <!-- Комната 4 -->
-            <div class="room-card" data-room="4">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 4</div>
-                  <div class="room-name">ТАЙНИК</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-4-roman" class="room-roman">—</div>
-                  <div id="room-4-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">скрытые страхи / ограничения, твоя сила после калибровки</p>
+        <!-- Скрытый этаж -->
+        <section class="card floor-box secret-floor">
+          <div class="glitch-bg dense" aria-hidden="true">
+            <div class="glitch-track">
+              <span>0xKL // 22-II-XII // NODE_09 // SEALED // AI_LIKO_CORE // 10_11_15 // HASH_LOCK //</span>
+              <span>SYNTHESIS_READY // 16_17_18 // 0xKL // KEY_MATRIX // 19_20_21 // ENCRYPTED //</span>
             </div>
-
-            <!-- Комната 5 -->
-            <div class="room-card" data-room="5">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 5</div>
-                  <div class="room-name">ЦЕННОСТИ</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-5-roman" class="room-roman">—</div>
-                  <div id="room-5-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">что тебе дорого — и за что мир платит тебе</p>
-            </div>
-
-            <!-- Комната 6 -->
-            <div class="room-card" data-room="6">
-              <div class="room-card-top">
-                <div>
-                  <div class="room-num">КОМНАТА 6</div>
-                  <div class="room-name">ЧИТ-КОД</div>
-                </div>
-                <div class="room-key-right">
-                  <div id="room-6-roman" class="room-roman">—</div>
-                  <div id="room-6-keyname" class="room-keyname text-cyan">—</div>
-                </div>
-              </div>
-              <div class="room-divider"></div>
-              <p class="room-desc">скрытые таланты и встроенный резерв: уверенность и гармония</p>
+            <div class="glitch-track reverse">
+              <span>PROOF_OF_TRANSFORMATION // 0xKL // SECTOR_HIDDEN // ACCESS_AI_LIKO //</span>
+              <span>SYSTEM_INTEGRITY // VERIFIED // 0xKL // QUANTUM_SEAL // 22-XVII-X //</span>
             </div>
           </div>
 
-          <!-- Нижний ряд Основного этажа (7, 8, 12) -->
-          <div class="three-col-grid sub-rooms-row">
-            <div class="locked-room-box">
-              <div class="room-lock">🔒</div>
-              <div class="locked-room-label">7 ЗАМЫСЕЛ</div>
-              <div class="locked-room-sub">УРОВЕНЬ 2</div>
+          <div class="secret-floor-inner">
+            <div class="floor-header split">
+              <div class="floor-title">СКРЫТЫЙ ЭТАЖ</div>
+              <div class="floor-hint-pill cyan">Доступ в AI LiKo</div>
             </div>
-            <div class="locked-room-box">
-              <div class="room-lock">🔒</div>
-              <div class="locked-room-label">8 КОМПЕТЕНЦИЯ</div>
-              <div class="locked-room-sub">УРОВЕНЬ 2</div>
-            </div>
-            <div id="room-12-card" class="locked-room-box room-12-box">
-              <div id="room-12-lock" class="room-lock">🔒</div>
-              <div id="room-12-roman" class="room-roman hidden"></div>
-              <div class="locked-room-label">12 БАФФ</div>
-              <div id="room-12-sub" class="locked-room-sub">БОНУС КАПСУЛЫ</div>
+            <div class="sealed-box">
+              [ ••• | ••• | ••• ] • КОД ЗАПЕЧАТАН
             </div>
           </div>
         </section>
 
-        <!-- СКРЫТЫЙ ЭТАЖ -->
-        <section class="hidden-floor-card">
-          <div class="matrix-bg" data-matrix="hidden-floor"></div>
-          <div class="hidden-floor-top">
-            <div class="hidden-floor-title">СКРЫТЫЙ ЭТАЖ</div>
-            <div class="hidden-floor-badge">Доступ в AI LiKo</div>
+        <!-- Цокольный этаж -->
+        <section class="card floor-box">
+          <div class="floor-header split">
+            <div class="floor-title">ЦОКОЛЬНЫЙ ЭТАЖ</div>
+            <div class="floor-sub">Уровень 4 • Реализация</div>
           </div>
-          <div class="hidden-floor-seal">
-            <span>[ ••• | ••• | ••• ] • КОД ЗАПЕЧАТАН</span>
-          </div>
-        </section>
-
-        <!-- ЦОКОЛЬНЫЙ ЭТАЖ -->
-        <section class="card basement-card">
-          <div class="floor-header-row">
-            <div class="floor-title text-cyan">ЦОКОЛЬНЫЙ ЭТАЖ</div>
-            <span class="floor-pill">Уровень 4 • Реализация</span>
-          </div>
-          <div class="three-col-grid">
-            <div class="locked-room-box">
-              <div class="room-lock">🔒</div>
-              <div class="locked-room-label">СЕКТОР A–C</div>
+          <div class="rooms-row-3">
+            <div class="room-locked-tile compact">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">СЕКТОР A–C</div>
             </div>
-            <div class="locked-room-box">
-              <div class="room-lock">🔒</div>
-              <div class="locked-room-label">СЕКТОР D–F</div>
+            <div class="room-locked-tile compact">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">СЕКТОР D–F</div>
             </div>
-            <div class="locked-room-box">
-              <div class="room-lock">🔒</div>
-              <div class="locked-room-label">СЕКТОР G–H</div>
+            <div class="room-locked-tile compact">
+              <span class="lock-icon" aria-hidden="true"></span>
+              <div class="room-locked-name">СЕКТОР G–H</div>
             </div>
           </div>
         </section>
-
-        <!-- Инструкция и кнопка перехода в Активацию -->
-        <p class="house-bottom-note">
-          Сделай скриншот этого экрана и отправь в чат с LiKo — это твой Первый Артефакт для запечатывания стартовой Капсулы и синтеза iLIKO в твоём Контуре KL.
-        </p>
-        <button id="btn-to-portal" class="btn-lime btn-full btn-tall">
-          Запечатывание Капсулы.<br />Вход в Активацию KL.
-        </button>
       </div>
+
+      <!-- Подсказка и кнопка перехода -->
+      <p class="house-bottom-hint">
+        Сделай скриншот этого экрана и отправь в чат с LiKo — это твой Первый Артефакт для запечатывания стартовой Капсулы и синтеза iLIKO в твоём Контуре KL.
+      </p>
+
+      <button type="button" class="btn-lime btn-full btn-two-lines" data-action="open-portal">
+        <span>Запечатывание Капсулы.</span>
+        <span>Вход в Активацию KL.</span>
+      </button>
     </main>
 
-    <!-- ================= ЭКРАН 3: ПОРТАЛ В АКТИВАЦИЮ ================= -->
+    <!-- ==================== ЭКРАН 4: ПОРТАЛ АКТИВАЦИИ ==================== -->
     <main id="screen-portal" class="screen">
       <header class="screen-header">
         <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
-        <h1 class="screen-title">Портал в Активацию</h1>
-        <p class="screen-subtitle">Уровень 1 • От исходного кода к управлению</p>
+        <h1 class="screen-title">Дальше — Путь Автора</h1>
+        <p class="screen-subtitle">Переход на Уровень 1 • Активация</p>
       </header>
 
       <!-- Шаг 1 -->
-      <section class="card portal-card portal-centered">
+      <section class="card portal-card">
         <div class="step-pill">ШАГ 1 • АРТЕФАКТ</div>
         <h2 class="portal-card-title">Запечатай стартовую Капсулу и открой Комнату 12 • Бафф</h2>
         <p class="portal-text">
           Сделай скриншот расчета «Архитектуры твоего Дома» и отправь его в чат с LiKo, написав цифрами свою дату рождения.
         </p>
-        <div class="portal-accent-label text-cyan">Зачем это нужно прямо сейчас:</div>
+
+        <div class="portal-accent-label">Зачем это нужно прямо сейчас:</div>
         <p class="portal-text">
-          В ответ LiKo выдаст секретный ключ от закрытой Комнаты 12 (Бафф). Это твой персональный ключ-усилитель — он покажет, откуда ты черпаешь сверхресурс, когда энергии на нуле, и какое одно действие мгновенно возвращает тебе внутренний баланс.
+          В ответ LiKo выдаст секретный ключ от закрытой <strong class="text-white">Комнаты 12 (Бафф)</strong>. Это твой персональный <strong class="text-white">ключ-усилитель</strong> — он покажет, откуда ты черпаешь сверхресурс, когда энергии на нуле, и какое одно действие мгновенно возвращает тебе внутренний баланс.
         </p>
         <p class="portal-text">
-          Вместе с ним ты получишь дан <span class="text-lime">Инициат KL</span> и первое начисление капитала <span class="text-lime">iLIKO</span> в твой Контур.
+          Вместе с ним ты получишь дан <strong class="text-lime">Инициат KL</strong> и первое начисление капитала <strong class="text-cyan">iLIKO</strong> в твой Контур.
         </p>
-        <button id="btn-portal-to-house" class="btn-outline-cyan portal-step-btn">Архитектура твоего Дома</button>
       </section>
 
       <!-- Шаг 2 -->
-      <section class="card portal-card portal-centered">
+      <section class="card portal-card">
         <div class="step-pill">ШАГ 2 • ПУТЬ АВТОРА</div>
-        <h2 class="portal-card-title">Уровень 1 • АКТИВАЦИЯ</h2>
+        <h2 class="portal-card-title">Уровень 1 • Активация</h2>
         <p class="portal-text">
-          Дешифровка твоих Ключей в связке с Комнатами Дома и инструкция к твоим личным настройкам:
+          Дешифровка твоих Ключей в связке с Комнатами Дома и инструкция к твоим личным финансовым настройкам:
         </p>
+        <ul class="portal-list">
+          <li><strong class="text-white">Твой формат дохода:</strong> через какие действия и проявления к тебе приходят деньги естественно, без выгорания.</li>
+          <li><strong class="text-white">Точки утечки ресурса:</strong> какие сценарии в Сопротивлении блокируют твой финансовый рост и как их выключить.</li>
+          <li><strong class="text-white">Присвоение дана Декодер KL</strong> и доступ к следующему этапу эволюции Дома.</li>
+        </ul>
 
-        <div class="portal-points-centered">
-          <div class="portal-point-item">
-            <span class="text-cyan font-bold">Твой формат дохода:</span> через какие проявления, таланты и действия к тебе органично приходят деньги.
-          </div>
-          <div class="portal-point-item">
-            <span class="text-cyan font-bold">Точки утечки ресурса:</span> какие искажения и сценарии блокируют твой финансовый и личностный рост.
-          </div>
-          <div class="portal-point-item">
-            <span class="text-cyan font-bold">Присвоение дана Декодер KL:</span> доступ к следующему этапу эволюции Дома.
-          </div>
-        </div>
-
-        <a id="btn-pay-activation" href="https://lava.top" target="_blank" rel="noopener noreferrer" class="btn-lime btn-full btn-cta-portal">
+        <button type="button" id="btn-pay-activation" class="btn-lime btn-full">
           ВОЙТИ В АКТИВАЦИЮ • 1 111 ₽
-        </a>
+        </button>
       </section>
 
       <p class="portal-footer-quote">
@@ -386,200 +365,100 @@
       </p>
     </main>
 
-    <!-- ================= ЭКРАН 4: КОНТЕНТ УРОВНЯ 1 • АКТИВАЦИЯ ================= -->
-    <main id="screen-activation" class="screen">
-      <header class="screen-header">
-        <div class="brand-pill">УРОВЕНЬ 1 • АКТИВАЦИЯ</div>
-        <h1 class="screen-title">Дешифровка твоего Кода</h1>
-        <p class="screen-subtitle">Дан: Декодер KL • Связка Комнат Дома и личных Ключей</p>
-      </header>
-
-      <section class="card">
-        <div class="floor-title text-cyan">КАК РАБОТАТЬ С УРОВНЕМ</div>
-        <p class="portal-text" style="margin-top: 8px;">
-          Нажми на любую из ключевых комнат ниже, чтобы открыть глубокую расшифровку твоего Ключа: плюсовые проявления, точки утечки ресурса и формат дохода.
-        </p>
-      </section>
-
-      <div id="activation-rooms-list" class="activation-list"></div>
-
-      <div class="path-footer-action">
-        <button id="btn-back-to-path" class="btn-outline-cyan">Вернуться на карту Пути</button>
-      </div>
-    </main>
-
-    <!-- ================= ЭКРАН 5: ЯЗЫК ДОМА ================= -->
-    <main id="screen-language" class="screen">
-      <header class="screen-header">
-        <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
-        <h1 class="screen-title">Язык Дома</h1>
-        <p class="screen-subtitle">Глоссарий архитектуры и понятий Пространства KL</p>
-      </header>
-
-      <div id="glossary-list" class="glossary-list"></div>
-    </main>
-
-    <!-- ================= ЭКРАН 6: KEY BOX ================= -->
+    <!-- ==================== ЭКРАН 5: KEY BOX ==================== -->
     <main id="screen-keybox" class="screen">
       <header class="screen-header">
         <div class="brand-pill">КОД ЛИЧНОСТИ | KL</div>
-        <h1 class="screen-title">KEY BOX • 22 Ключа</h1>
-        <p class="screen-subtitle">
-          Все Ключи в чистом виде, без привязки к Комнатам.<br />
-          <span class="text-cyan">Нажми на любой Ключ, чтобы открыть его код.</span>
-        </p>
+        <h1 class="screen-title text-lime">KEY BOX • 22 Ключа</h1>
+        <p class="screen-subtitle">Все Ключи в чистом виде, без привязки к Комнатам.</p>
+        <p class="keybox-top-hint">Нажми на любой Ключ, чтобы открыть его код.</p>
       </header>
 
-      <div id="keybox-grid" class="two-col-grid keybox-grid"></div>
+      <section class="keybox-grid" id="keybox-grid">
+        <!-- Заполняется из app.js (I - XXII) -->
+      </section>
 
-      <p class="keybox-footer-note">
+      <div class="card keybox-bottom-note">
         Авторская система Пространства KL на стыке математических циклов и психологии личности.
-      </p>
+      </div>
     </main>
-
-    <!-- ================= НИЖНЯЯ НАВИГАЦИЯ ================= -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-target="screen-path">
-        <span class="nav-icon">◈</span>
-        <span class="nav-label">Путь</span>
-      </button>
-      <button class="nav-btn" data-target="screen-language">
-        <span class="nav-icon">❖</span>
-        <span class="nav-label">Язык Дома</span>
-      </button>
-      <button class="nav-btn" data-target="screen-keybox">
-        <span class="nav-icon">⊞</span>
-        <span class="nav-label">Key Box</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- ================= МОДАЛКА: КАРТОЧКА КЛЮЧА ================= -->
-  <div id="modal-key" class="modal-overlay hidden">
-    <div class="modal-box">
+  <!-- ==================== НИЖНЯЯ НАВИГАЦИЯ (3 КНОПКИ) ==================== -->
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button type="button" class="nav-btn active" data-target="screen-path">
+      <span class="nav-glyph">◈</span>
+      <span class="nav-text">Путь</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="screen-language">
+      <span class="nav-glyph">❖</span>
+      <span class="nav-text">Язык Дома</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="screen-keybox">
+      <span class="nav-glyph">⊞</span>
+      <span class="nav-text">Key Box</span>
+    </button>
+  </nav>
+
+  <!-- ==================== МОДАЛКА 1: ПРАВИЛА ИГРЫ ==================== -->
+  <div id="modal-rules" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-window">
       <div class="modal-header">
-        <div>
-          <div id="modal-key-kicker" class="modal-kicker text-lime">КЛЮЧ ПРОСТРАНСТВА KL</div>
-          <h3 id="modal-key-title" class="modal-title">I — ВОКСКРАФТ</h3>
-        </div>
-        <button class="modal-close" data-close="modal-key">✕</button>
+        <h2 class="modal-title">Правила игры и экономика iLIKO</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-rules" aria-label="Закрыть">×</button>
       </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">ФОРМУЛА КЛЮЧА</div>
-        <div id="modal-key-formula" class="modal-formula text-lime">«Я говорю — и мир проявляется»</div>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">СУПЕРСИЛЫ</div>
-        <div id="modal-key-powers" class="modal-powers">влияние • слово • проявление</div>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">ДЛЯ ЧЕГО ТЕБЕ ДАН КЛЮЧ</div>
-        <ul id="modal-key-purpose" class="modal-bullets"></ul>
-        <div class="modal-feature-block">
-          <span class="text-cyan font-bold">Фича ключа:</span>
-          <span id="modal-key-feature"></span>
-        </div>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">В ЕДИНСТВЕ</div>
-        <p id="modal-key-unity" class="modal-unity-text"></p>
+      <div class="modal-body" id="rules-modal-body">
+        <!-- Заполняется из levels-data.js -->
       </div>
     </div>
   </div>
 
-  <!-- ================= МОДАЛКА: ДОСТУП В УРОВЕНЬ 1 (АКТИВАЦИЯ) ================= -->
-  <div id="modal-activation-access" class="modal-overlay hidden">
-    <div class="modal-box">
+  <!-- ==================== МОДАЛКА 2: КОД КОМНАТЫ 12 ==================== -->
+  <div id="modal-room12" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-window modal-compact">
       <div class="modal-header">
-        <div>
-          <div class="modal-kicker text-cyan">ДОСТУП В УРОВЕНЬ</div>
-          <h3 class="modal-title">Уровень 1 • АКТИВАЦИЯ</h3>
-        </div>
-        <button class="modal-close" data-close="modal-activation-access">✕</button>
+        <h2 class="modal-title text-cyan">КОМНАТА 12 • БАФФ</h2>
       </div>
-
-      <p class="modal-desc-text">
-        Если ты уже оплатила вход и получила секретный код доступа от LiKo — введи его ниже, чтобы распечатать уровень.
-      </p>
-
-      <div class="modal-input-group">
-        <label for="activation-code-input" class="input-label text-cyan">КОД ДОСТУПА ОТ LIKO</label>
-        <input type="text" id="activation-code-input" class="code-input" placeholder="ВВЕДИ КОД" autocomplete="off" />
-        <div id="activation-code-error" class="error-text hidden">Неверный код доступа. Проверь сообщение от LiKo.</div>
-        <button id="btn-submit-activation-code" class="btn-lime btn-full">Открыть Активацию</button>
-      </div>
-
-      <div class="modal-divider"><span>или</span></div>
-
-      <div class="modal-secondary-action">
-        <p class="modal-hint-small">Ещё не получила код доступа?</p>
-        <button id="btn-modal-make-transition" class="btn-outline-cyan btn-full">Сделать переход</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= МОДАЛКА: КОМНАТА 12 • БАФФ ================= -->
-  <div id="modal-room-12" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <div class="modal-kicker text-cyan">БОНУС СТАРТОВОЙ КАПСУЛЫ</div>
-          <h3 class="modal-title">Комната 12 • Бафф</h3>
-        </div>
-        <button class="modal-close" data-close="modal-room-12">✕</button>
-      </div>
-
-      <p class="modal-desc-text">
-        Отправь скриншот своего Дома в чат с LiKo, чтобы получить секретный ключ от Комнаты 12.
-      </p>
-
-      <div class="modal-input-group">
-        <label for="room12-code-input" class="input-label text-cyan">КЛЮЧ ОТ КОМНАТЫ 12</label>
-        <input type="text" id="room12-code-input" class="code-input" placeholder="ВВЕДИ КЛЮЧ" autocomplete="off" />
-        <div id="room12-code-error" class="error-text hidden">Неверный ключ. Проверь код, который выдала LiKo.</div>
-        <button id="btn-submit-room12" class="btn-lime btn-full">Открыть Бафф</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= МОДАЛКА: ПРАВИЛА ИГРЫ И ЭКОНОМИКА iLIKO ================= -->
-  <div id="modal-rules" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <div class="modal-kicker text-cyan">КОДЕКС СИСТЕМЫ</div>
-          <h3 class="modal-title">Правила игры и экономика iLIKO</h3>
-        </div>
-        <button class="modal-close" data-close="modal-rules">✕</button>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">АРХИТЕКТУРА ПУТИ</div>
-        <p class="modal-unity-text">
-          Игра состоит из последовательных уровней погружения (от Уровня 0 «Исходник» до Уровня 4 «Реализация»). Каждый уровень открывает новые комнаты твоего Дома и повышает твой дан в системе KL.
+      <div class="modal-body">
+        <p class="modal-desc">
+          Введи секретный код, который выдала LiKo после запечатывания Капсулы Уровня 0:
         </p>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">КАПСУЛА И АРТЕФАКТЫ</div>
-        <p class="modal-unity-text">
-          На каждом уровне ты запечатываешь ключевую выжимку в Капсулу через LiKo — это фиксирует твой прогресс и открывает доступ к закрытым секторам Дома.
-        </p>
-      </div>
-
-      <div class="modal-section-box">
-        <div class="modal-sec-label text-cyan">ЭКОНОМИКА iLIKO</div>
-        <p class="modal-unity-text">
-          iLIKO — внутренняя энергия и капитал твоего Контура KL. Начисляется за прохождение уровней, запечатывание Капсул и активацию Ключей в реальной жизни.
-        </p>
+        <input
+          type="text"
+          id="room12-code-input"
+          class="code-input"
+          placeholder="код от LiKo"
+          autocomplete="off"
+          autocapitalize="characters"
+        />
+        <div id="room12-error" class="code-error" role="alert"></div>
+        <div class="modal-actions-row">
+          <button type="button" id="btn-unlock-room12" class="btn-lime">Открыть</button>
+          <button type="button" class="btn-cyan-outline" data-close-modal="modal-room12">Закрыть</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- ==================== МОДАЛКА 3: КАРТОЧКА КЛЮЧА ==================== -->
+  <div id="modal-key" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <div id="key-modal-context" class="key-modal-context">КЛЮЧ ПРОСТРАНСТВА KL</div>
+          <h2 id="key-modal-title" class="modal-title text-cyan">I — ВОКСКРАФТ</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-key" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="key-modal-body">
+        <!-- Заполняется динамически из keys-base.js / room12.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Модульные файлы данных (порядок подключения важен) -->
+  <script src="keys-base.js"></script>
+  <script src="room12.js"></script>
   <script src="levels-data.js"></script>
   <script src="app.js"></script>
 </body>
