@@ -417,10 +417,10 @@ html, body {
   position: relative;
   width: 100%;
   margin-bottom: 10px;
-  padding: 72px 14px 12px;
+  padding: 58px 14px 12px;
   border-radius: 18px;
-  overflow: visible;
-  box-shadow: 0 -6px 24px rgba(0, 229, 255, 0.14), inset 0 14px 28px rgba(24, 197, 216, 0.08);
+  overflow: hidden;
+  box-shadow: 0 -4px 20px rgba(0, 229, 255, 0.12), inset 0 12px 24px rgba(24, 197, 216, 0.07);
 }
 
 .mansard-roof-bg {
@@ -582,10 +582,10 @@ html, body {
 .room-tile-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 6px;
   padding-bottom: 7px;
-  border-bottom: 1px solid rgba(0, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.22);
 }
 
 .room-num {
@@ -1060,27 +1060,32 @@ html, body {
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 3px 0;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 0;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 8px;
   line-height: 1.05;
   text-transform: uppercase;
-  color: rgba(130, 210, 225, 0.34);
+  color: rgba(145, 225, 240, 0.42);
   white-space: nowrap;
   animation: matrixPulse 3.4s ease-in-out infinite;
 }
 
 .matrix-bg.secret-10-lines {
-  font-size: 8px;
+  justify-content: space-between;
+  gap: 0;
+  font-size: 7.5px;
   line-height: 1.0;
-  padding: 3px 0;
+  padding: 4px 0;
 }
 
 .matrix-bg.secret-8-lines {
-  font-size: 7.5px;
-  line-height: 1.02;
-  padding: 2px 0;
+  justify-content: space-between;
+  gap: 0;
+  font-size: 7px;
+  line-height: 1.0;
+  padding: 3px 0;
 }
 
 .matrix-line {
@@ -1140,10 +1145,10 @@ html, body {
 .secret-overlay-box {
   position: relative;
   z-index: 2;
-  background: rgba(4, 14, 24, 0.82);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(0, 229, 255, 0.24);
+  background: rgba(4, 14, 24, 0.72);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(0, 229, 255, 0.28);
   border-radius: 11px;
   padding: 6px 10px;
 }
@@ -1225,20 +1230,20 @@ html, body {
 .sealed-box {
   display: block;
   width: fit-content;
-  max-width: calc(100% - 48px);
+  max-width: calc(100% - 56px);
   margin: 0 auto;
   border: 1.5px dashed #00E5FF;
-  background: rgba(4, 14, 24, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(4, 14, 24, 0.78);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   border-radius: 13px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: #38F2FF;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
   white-space: nowrap;
 }
