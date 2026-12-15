@@ -1,4 +1,4 @@
-root {
+:root {
   --bg-ocean: #041226;
   --bg-deep: #030E1E;
   --bg-card: #071933;
@@ -263,6 +263,82 @@ html, body {
   line-height: 1.35;
 }
 
+/* Засекреченные плашки с тихим глитч-фоном */
+.secret-branch {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border-color: rgba(0, 255, 255, 0.22);
+}
+
+.secret-branch-content {
+  position: relative;
+  z-index: 2;
+}
+
+.glitch-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.14;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.glitch-bg.dense {
+  opacity: 0.22;
+  font-size: 10px;
+}
+
+.glitch-track {
+  display: inline-block;
+  animation: marqueeLeft 22s linear infinite;
+}
+
+.glitch-track.reverse {
+  animation: marqueeRight 26s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* Нижняя плашка ПУТЬ АВТОРА KL + кнопка правил */
+.path-footer-card {
+  text-align: center;
+  padding: 18px 14px;
+  margin-top: 4px;
+  border-color: rgba(0, 255, 255, 0.3);
+}
+
+.path-author-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.38);
+  margin-bottom: 5px;
+}
+
+.path-author-goal {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
 .btn-rules-compact {
   display: flex;
   align-items: center;
@@ -412,48 +488,16 @@ html, body {
   font-weight: 600;
 }
 
-/* Пятиугольный блок Мансардного этажа / Крыши */
-.mansard-roof-block {
-  position: relative;
+.house-roof {
   width: 100%;
-  margin-bottom: 10px;
-  padding: 58px 14px 12px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 -4px 20px rgba(0, 229, 255, 0.12), inset 0 12px 24px rgba(24, 197, 216, 0.07);
+  height: 24px;
+  margin-bottom: -4px;
 }
 
-.mansard-roof-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.mansard-roof-bg svg {
+.house-roof svg {
   width: 100%;
   height: 100%;
   display: block;
-  overflow: visible;
-}
-
-.mansard-roof-content {
-  position: relative;
-  z-index: 1;
-}
-
-.mansard-header {
-  margin-bottom: 8px;
-}
-
-.mansard-rooms-row {
-  gap: 8px;
-}
-
-.mansard-room-tile {
-  padding: 6px 8px;
-  background: rgba(3, 14, 30, 0.86);
-  border-color: rgba(139, 163, 191, 0.28);
 }
 
 .floor-box {
@@ -483,6 +527,11 @@ html, body {
   color: var(--cyan);
 }
 
+.floor-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 .floor-hint-pill {
   font-size: 10.5px;
   color: var(--lime);
@@ -490,6 +539,12 @@ html, body {
   background: rgba(120, 232, 37, 0.07);
   padding: 3px 8px;
   border-radius: 999px;
+}
+
+.floor-hint-pill.cyan {
+  color: var(--cyan);
+  border-color: rgba(0, 255, 255, 0.35);
+  background: rgba(0, 255, 255, 0.07);
 }
 
 .rooms-row-2 {
@@ -567,10 +622,9 @@ html, body {
   color: var(--text-main);
   font-family: inherit;
   cursor: pointer;
-  display: grid;
-  grid-template-rows: auto auto;
-  align-content: start;
-  gap: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -582,10 +636,9 @@ html, body {
 .room-tile-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 6px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid rgba(0, 255, 255, 0.22);
+  margin-bottom: 6px;
 }
 
 .room-num {
@@ -615,8 +668,7 @@ html, body {
 
 .room-key-name {
   font-size: 9px;
-  color: var(--cyan);
-  font-weight: 600;
+  color: var(--text-muted);
   letter-spacing: 0.03em;
 }
 
@@ -624,6 +676,30 @@ html, body {
   font-size: 11px;
   color: var(--text-muted);
   line-height: 1.35;
+}
+
+/* Скрытый этаж */
+.secret-floor {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.secret-floor-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.sealed-box {
+  border: 1px dashed rgba(0, 255, 255, 0.45);
+  background: rgba(3, 14, 30, 0.82);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.06em;
 }
 
 .house-bottom-hint {
@@ -674,6 +750,28 @@ html, body {
   color: var(--text-main);
   margin-bottom: 8px;
   line-height: 1.45;
+}
+
+.portal-list {
+  list-style: none;
+  margin: 8px 0 14px;
+}
+
+.portal-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  color: var(--text-main);
+  margin-bottom: 7px;
+  line-height: 1.4;
+}
+
+.portal-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--lime);
+  font-weight: 700;
 }
 
 .portal-footer-quote {
@@ -781,7 +879,7 @@ html, body {
 
 .nav-btn {
   background: var(--bg-deep);
-  border: 1px solid rgba(0, 255, 255, 0.16);
+  border: 1px solid rgba(120, 232, 37, 0.35);
   border-radius: 11px;
   padding: 8px 6px;
   display: flex;
@@ -789,15 +887,17 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  color: rgba(120, 232, 37, 0.58);
+  color: rgba(120, 232, 37, 0.72);
   font-family: var(--font-display);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .nav-btn.active {
+  border: 1.5px solid var(--lime);
   color: var(--lime);
-  text-shadow: 0 0 10px rgba(120, 232, 37, 0.35);
+  background: rgba(120, 232, 37, 0.12);
+  box-shadow: 0 0 14px rgba(120, 232, 37, 0.25);
 }
 
 .nav-glyph {
@@ -1011,15 +1111,6 @@ html, body {
   line-height: 1.45;
 }
 
-.key-feature-line strong.text-cyan {
-  font-weight: 700;
-  color: var(--cyan);
-}
-
-.key-feature-desc {
-  color: var(--text-main);
-}
-
 /* ==================== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ОБНОВЛЕНИЯ ==================== */
 .universe-whisper.single-line {
   white-space: nowrap;
@@ -1060,32 +1151,15 @@ html, body {
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1px;
+  justify-content: space-between;
   padding: 4px 0;
   font-family: var(--font-mono);
-  font-size: 8px;
-  line-height: 1.05;
+  font-size: 9.5px;
+  line-height: 1.15;
   text-transform: uppercase;
-  color: rgba(145, 225, 240, 0.42);
+  color: rgba(130, 210, 225, 0.34);
   white-space: nowrap;
   animation: matrixPulse 3.4s ease-in-out infinite;
-}
-
-.matrix-bg.secret-10-lines {
-  justify-content: space-between;
-  gap: 0;
-  font-size: 7.5px;
-  line-height: 1.0;
-  padding: 4px 0;
-}
-
-.matrix-bg.secret-8-lines {
-  justify-content: space-between;
-  gap: 0;
-  font-size: 7px;
-  line-height: 1.0;
-  padding: 3px 0;
 }
 
 .matrix-line {
@@ -1136,8 +1210,7 @@ html, body {
   border: 1px solid rgba(0, 229, 255, 0.28);
   border-radius: 16px;
   box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.08);
-  min-height: 78px;
-  padding: 8px;
+  min-height: 98px;
   align-items: center;
   text-align: center;
 }
@@ -1145,17 +1218,17 @@ html, body {
 .secret-overlay-box {
   position: relative;
   z-index: 2;
-  background: rgba(4, 14, 24, 0.72);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  border: 1px solid rgba(0, 229, 255, 0.28);
+  background: rgba(4, 14, 24, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 229, 255, 0.24);
   border-radius: 11px;
-  padding: 6px 10px;
+  padding: 8px 11px;
 }
 
 .secret-card-title {
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: #00E5FF;
@@ -1168,7 +1241,7 @@ html, body {
 }
 
 .secret-card-sub {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 400;
   color: #A8D8EA;
 }
@@ -1183,6 +1256,21 @@ html, body {
   color: var(--cyan);
   background: rgba(0, 255, 255, 0.08);
   border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.attic-floor .room-locked-tile.attic-tile {
+  padding: 7px 8px;
+}
+
+.room-key-name {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.room-desc {
+  border-top: 1px solid rgba(0, 255, 255, 0.14);
+  padding-top: 7px;
+  margin-top: 4px;
 }
 
 .secret-floor {
@@ -1228,28 +1316,37 @@ html, body {
 }
 
 .sealed-box {
-  display: block;
-  width: fit-content;
-  max-width: calc(100% - 56px);
-  margin: 0 auto;
   border: 1.5px dashed #00E5FF;
-  background: rgba(4, 14, 24, 0.78);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(4, 14, 24, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-radius: 13px;
-  padding: 9px 16px;
+  padding: 11px 12px;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #38F2FF;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
   white-space: nowrap;
 }
 
 .portal-card.portal-centered {
   text-align: center;
+}
+
+.portal-centered .portal-list {
+  text-align: center;
+  padding-left: 0;
+}
+
+.portal-centered .portal-list li {
+  padding-left: 0;
+}
+
+.portal-centered .portal-list li::before {
+  display: none;
 }
 
 .portal-card-title.portal-uppercase {
@@ -1304,6 +1401,28 @@ html, body {
   text-align: center;
   margin-bottom: 10px;
   line-height: 1.4;
+}
+
+.nav-btn,
+.nav-btn.active {
+  background: var(--bg-deep);
+  border: 1px solid rgba(0, 255, 255, 0.16);
+  box-shadow: none;
+  color: rgba(120, 232, 37, 0.58);
+}
+
+.nav-btn.active {
+  color: var(--lime);
+  text-shadow: 0 0 10px rgba(120, 232, 37, 0.35);
+}
+
+.key-feature-line strong.text-cyan {
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.key-feature-desc {
+  color: var(--text-main);
 }
 
 .modal-divider {
