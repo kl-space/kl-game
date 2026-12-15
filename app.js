@@ -18,7 +18,7 @@
   }
 
   // 2. Состояние приложения (сохраняется в localStorage)
-  const STORAGE_KEY_DATE = "kl_birth_date_v2";
+  const STORAGE_KEY_DATE = "kl_birth_date_v3";
   const STORAGE_KEY_R12 = "kl_room12_unlocked_v2";
   const STORAGE_KEY_ACT1 = "kl_level1_activation_unlocked_v1";
   const STORAGE_KEY_CURRENT_LEVEL = "kl_current_level_v1";
@@ -232,8 +232,8 @@
   const room12Title = document.getElementById("room-12-title");
   const room12Sub = document.getElementById("room-12-sub");
   const houseResultEl =
-    document.getElementById("house-result") ||
     document.getElementById("house-calculated-wrap") ||
+    document.getElementById("house-result") ||
     document.getElementById("house-architecture-body");
 
   function setHouseBuiltVisibility(isBuilt) {
