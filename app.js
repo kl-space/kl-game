@@ -301,12 +301,20 @@
     // Обновление состояния Комнаты 12 • Бафф
     if (state.room12Unlocked && room12Tile) {
       const k12Data = KL_BASE_KEYS[state.calculated.k12];
-      room12Tile.classList.add("unlocked");
-      if (room12Lock) room12Lock.style.display = "none";
-      if (room12Title) room12Title.innerHTML = `<span class="text-lime">${k12Data.roman}</span> • 12 БАФФ`;
-      if (room12Sub) room12Sub.textContent = k12Data.name;
-    } else if (room12Tile) {
       room12Tile.classList.remove("unlocked");
+      room12Tile.classList.add("room12-open-tile");
+      if (room12Lock) room12Lock.style.display = "none";
+      if (room12Title) {
+        room12Title.innerHTML = `
+          <div class="room12-tile-num">КОМНАТА 12</div>
+          <div class="room12-tile-name">БАФФ</div>
+        `;
+      }
+      if (room12Sub) {
+        room12Sub.innerHTML = `<span class="text-lime">${k12Data.roman}</span> <span class="text-cyan">• ${k12Data.name}</span>`;
+      }
+    } else if (room12Tile) {
+      room12Tile.classList.remove("unlocked", "room12-open-tile");
       if (room12Lock) room12Lock.style.display = "inline-block";
       if (room12Title) room12Title.textContent = "12 БАФФ";
       if (room12Sub) room12Sub.textContent = "БОНУС КАПСУЛЫ";
@@ -444,32 +452,36 @@
     });
   }
 
-  // Карточка Ключа (включая единый лист Комнаты 12 • Бафф)
+  // Карточка Ключа (строгая изоляция наборов расшифровок по уровням)
   function openKeyModal(keyNumber, contextText, isRoom12) {
     const baseKey = KL_BASE_KEYS[keyNumber];
-    const custom12 = isRoom12 && typeof ROOM_12_CUSTOM_KEYS !== "undefined" && ROOM_12_CUSTOM_KEYS[keyNumber]
-      ? ROOM_12_CUSTOM_KEYS[keyNumber]
-      : null;
-
     const contextEl = document.getElementById("key-modal-context");
     const titleEl = document.getElementById("key-modal-title");
     const bodyEl = document.getElementById("key-modal-body");
 
-    if (contextEl) {
-      contextEl.textContent = isRoom12 && typeof ROOM_12_CONFIG !== "undefined"
-        ? ROOM_12_CONFIG.roomTitle
-        : contextText;
-      contextEl.classList.toggle("room12-context-badge", Boolean(isRoom12));
-    }
+    if (isRoom12) {
+      const custom12 =
+        typeof ROOM_12_CUSTOM_KEYS !== "undefined" && ROOM_12_CUSTOM_KEYS[keyNumber]
+          ? ROOM_12_CUSTOM_KEYS[keyNumber]
+          : null;
+      const cfg12 = typeof ROOM_12_CONFIG !== "undefined" ? ROOM_12_CONFIG : null;
 
-    if (titleEl) {
-      titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
-    }
+      if (contextEl) {
+        contextEl.textContent = cfg12 ? cfg12.roomTitle : "КОМНАТА 12 • БАФФ";
+        contextEl.classList.add("room12-context-badge");
+      }
+      if (titleEl && baseKey) {
+        titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
+      }
+      if (!custom12 || !cfg12) {
+        bodyEl.innerHTML = `<div class="info-block"><div class="info-block-text">Данные Комнаты 12 • Бафф не загружены.</div></div>`;
+        openModal("modal-key");
+        return;
+      }
 
-    if (isRoom12 && custom12 && typeof ROOM_12_CONFIG !== "undefined") {
       bodyEl.innerHTML = `
         <div class="room12-sheet">
-          <p class="room12-intro">${ROOM_12_CONFIG.roomIntro}</p>
+          <p class="room12-intro">${cfg12.roomIntro}</p>
 
           <div class="room12-divider"></div>
 
@@ -491,11 +503,11 @@
           <div class="room12-divider"></div>
 
           <div class="room12-outro">
-            <div class="room12-outro-title">${ROOM_12_CONFIG.roomOutroTitle}</div>
-            <p class="room12-outro-text">${ROOM_12_CONFIG.roomOutroText}</p>
+            <div class="room12-outro-title">${cfg12.roomOutroTitle}</div>
+            <p class="room12-outro-text">${cfg12.roomOutroText}</p>
           </div>
 
-          <button type="button" id="btn-room12-portal" class="room12-portal-btn">${ROOM_12_CONFIG.portalLabel}</button>
+          <button type="button" id="btn-room12-portal" class="room12-portal-btn">${cfg12.portalLabel}</button>
         </div>
       `;
 
@@ -516,31 +528,39 @@
       return;
     }
 
-    const data = custom12 ? { ...baseKey, ...custom12 } : baseKey;
-    const purposeItems = data.purpose.map((p) => `<li>${p}</li>`).join("");
+    if (contextEl) {
+      contextEl.textContent = contextText;
+      contextEl.classList.remove("room12-context-badge");
+    }
+
+    if (titleEl && baseKey) {
+      titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
+    }
+
+    const purposeItems = baseKey.purpose.map((p) => `<li>${p}</li>`).join("");
 
     bodyEl.innerHTML = `
       <div class="info-block">
         <div class="info-block-title">ФОРМУЛА КЛЮЧА</div>
-        <div class="key-formula-text">${data.formula}</div>
+        <div class="key-formula-text">${baseKey.formula}</div>
       </div>
 
       <div class="info-block">
         <div class="info-block-title">СУПЕРСИЛЫ</div>
-        <div class="info-block-text">${data.superpowers}</div>
+        <div class="info-block-text">${baseKey.superpowers}</div>
       </div>
 
       <div class="info-block">
         <div class="info-block-title">ДЛЯ ЧЕГО ТЕБЕ ДАН КЛЮЧ</div>
         <ul class="key-purpose-list">${purposeItems}</ul>
         <div class="key-feature-line">
-          <strong class="text-cyan">Фича ключа:</strong> <span class="key-feature-desc">${data.feature}</span>
+          <strong class="text-cyan">Фича ключа:</strong> <span class="key-feature-desc">${baseKey.feature}</span>
         </div>
       </div>
 
       <div class="info-block">
         <div class="info-block-title">В ЕДИНСТВЕ</div>
-        <div class="info-block-text">${data.unity}</div>
+        <div class="info-block-text">${baseKey.unity}</div>
       </div>
     `;
 

@@ -553,6 +553,36 @@ html, body {
   background: rgba(120, 232, 37, 0.08);
 }
 
+.room-12-btn.room12-open-tile,
+.room-12-btn.room12-open-tile.unlocked {
+  background: var(--bg-deep);
+  border: 1px solid rgba(0, 255, 255, 0.28);
+  box-shadow: none;
+  text-align: center;
+  padding: 12px 10px;
+}
+
+.room12-tile-num {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.room12-tile-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.room-12-btn.room12-open-tile #room-12-sub {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 /* Сетка 6 открытых комнат Основного этажа */
 .rooms-grid-main {
   display: grid;
@@ -1315,7 +1345,6 @@ html, body {
   background: rgba(0, 255, 255, 0.16);
   margin: 10px 0;
 }
-
 
 /* ==================== КОМНАТА 12 • БАФФ (ЕДИНЫЙ ЛИСТ) ==================== */
 .room12-context-badge {
