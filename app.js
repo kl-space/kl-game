@@ -444,18 +444,82 @@
     });
   }
 
-  // Карточка Ключа
+  // Карточка Ключа (включая единый лист Комнаты 12 • Бафф)
   function openKeyModal(keyNumber, contextText, isRoom12) {
     const baseKey = KL_BASE_KEYS[keyNumber];
-    const custom12 = isRoom12 && ROOM_12_CUSTOM_KEYS[keyNumber] ? ROOM_12_CUSTOM_KEYS[keyNumber] : null;
+    const custom12 = isRoom12 && typeof ROOM_12_CUSTOM_KEYS !== "undefined" && ROOM_12_CUSTOM_KEYS[keyNumber]
+      ? ROOM_12_CUSTOM_KEYS[keyNumber]
+      : null;
+
+    const contextEl = document.getElementById("key-modal-context");
+    const titleEl = document.getElementById("key-modal-title");
+    const bodyEl = document.getElementById("key-modal-body");
+
+    if (contextEl) {
+      contextEl.textContent = isRoom12 && typeof ROOM_12_CONFIG !== "undefined"
+        ? ROOM_12_CONFIG.roomTitle
+        : contextText;
+      contextEl.classList.toggle("room12-context-badge", Boolean(isRoom12));
+    }
+
+    if (titleEl) {
+      titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
+    }
+
+    if (isRoom12 && custom12 && typeof ROOM_12_CONFIG !== "undefined") {
+      bodyEl.innerHTML = `
+        <div class="room12-sheet">
+          <p class="room12-intro">${ROOM_12_CONFIG.roomIntro}</p>
+
+          <div class="room12-divider"></div>
+
+          <div class="info-block room12-block">
+            <div class="info-block-title room12-block-title">СВЕРХРЕСУРС ПРИ ОБНУЛЕНИИ</div>
+            <div class="info-block-text room12-block-text">${custom12.overcharge}</div>
+          </div>
+
+          <div class="info-block room12-block">
+            <div class="info-block-title room12-block-title">ПРАКТИКА ВОЗВРАТА В БАЛАНС</div>
+            <div class="info-block-text room12-block-text">${custom12.practice}</div>
+          </div>
+
+          <div class="info-block room12-block">
+            <div class="info-block-title room12-block-title">ТОЧКА УСИЛЕНИЯ</div>
+            <div class="info-block-text room12-block-text">${custom12.boost}</div>
+          </div>
+
+          <div class="room12-divider"></div>
+
+          <div class="room12-outro">
+            <div class="room12-outro-title">${ROOM_12_CONFIG.roomOutroTitle}</div>
+            <p class="room12-outro-text">${ROOM_12_CONFIG.roomOutroText}</p>
+          </div>
+
+          <button type="button" id="btn-room12-portal" class="room12-portal-btn">${ROOM_12_CONFIG.portalLabel}</button>
+        </div>
+      `;
+
+      const portalBtn = document.getElementById("btn-room12-portal");
+      if (portalBtn) {
+        portalBtn.addEventListener("click", () => {
+          closeModal("modal-key");
+          if (state.activationUnlocked && document.getElementById("screen-activation")) {
+            setCurrentLevel(1);
+            showScreen("screen-activation");
+          } else {
+            showScreen("screen-portal");
+          }
+        });
+      }
+
+      openModal("modal-key");
+      return;
+    }
+
     const data = custom12 ? { ...baseKey, ...custom12 } : baseKey;
-
-    document.getElementById("key-modal-context").textContent = contextText;
-    document.getElementById("key-modal-title").textContent = `${baseKey.roman} — ${baseKey.name}`;
-
     const purposeItems = data.purpose.map((p) => `<li>${p}</li>`).join("");
 
-    document.getElementById("key-modal-body").innerHTML = `
+    bodyEl.innerHTML = `
       <div class="info-block">
         <div class="info-block-title">ФОРМУЛА КЛЮЧА</div>
         <div class="key-formula-text">${data.formula}</div>
