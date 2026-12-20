@@ -564,6 +564,7 @@ html, body {
 
 .room12-tile-num {
   font-size: 9.5px;
+  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
@@ -581,6 +582,18 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.03em;
+}
+
+.room-12-btn.room12-open-tile #room-12-sub .room-roman,
+.room-12-btn.room12-open-tile #room-12-sub .room12-roman {
+  font-size: inherit;
+  font-weight: 800;
+}
+
+.room-12-btn.room12-open-tile #room-12-sub .room-key-name,
+.room-12-btn.room12-open-tile #room-12-sub .room12-key-name {
+  font-size: inherit;
+  font-weight: 700;
 }
 
 /* Сетка 6 открытых комнат Основного этажа */
@@ -622,6 +635,7 @@ html, body {
 
 .room-num {
   font-size: 9.5px;
+  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
@@ -876,12 +890,20 @@ html, body {
 
 .modal-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 16px 12px;
+  min-height: 76px;
+  padding: 20px 16px 18px;
   border-bottom: 1px solid rgba(0, 255, 255, 0.15);
   flex-shrink: 0;
+}
+
+.modal-header > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .modal-title {
@@ -1358,6 +1380,7 @@ html, body {
 
 .room12-tile-num {
   font-size: 9.5px;
+  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
@@ -1377,8 +1400,24 @@ html, body {
   letter-spacing: 0.03em;
 }
 
+.room-12-btn.room12-open-tile #room-12-sub .room-roman,
+.room-12-btn.room12-open-tile #room-12-sub .room12-roman {
+  font-size: inherit;
+  font-weight: 800;
+}
+
+.room-12-btn.room12-open-tile #room-12-sub .room-key-name,
+.room-12-btn.room12-open-tile #room-12-sub .room12-key-name {
+  font-size: inherit;
+  font-weight: 700;
+}
+
 .room12-context-badge {
   color: var(--lime);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0;
 }
 
 .room12-sheet {
@@ -1397,14 +1436,18 @@ html, body {
 .room12-divider {
   height: 1px;
   background: var(--border-cyan);
-  margin: 2px 0;
+  margin: 10px 0;
 }
 
 .room12-key-frame {
   background: var(--bg-deep);
-  border: 1px solid var(--border-cyan);
+  border: 1px solid rgba(0, 255, 255, 0.72);
   border-radius: 12px;
   padding: 11px 13px;
+  box-shadow:
+    0 0 10px rgba(0, 255, 255, 0.28),
+    0 0 22px rgba(0, 255, 255, 0.14),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
 }
 
 .room12-key-name {
@@ -1417,12 +1460,16 @@ html, body {
 
 .room12-desc-frame {
   background: var(--bg-deep);
-  border: 1px solid var(--border-cyan);
+  border: 1px solid rgba(0, 255, 255, 0.72);
   border-radius: 12px;
   padding: 12px 13px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow:
+    0 0 10px rgba(0, 255, 255, 0.28),
+    0 0 22px rgba(0, 255, 255, 0.14),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
 }
 
 .room12-item-title {
