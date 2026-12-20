@@ -470,8 +470,9 @@
         contextEl.textContent = cfg12 ? cfg12.roomTitle : "КОМНАТА 12 • БАФФ";
         contextEl.classList.add("room12-context-badge");
       }
-      if (titleEl && baseKey) {
-        titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
+      if (titleEl) {
+        titleEl.textContent = "";
+        titleEl.style.display = "none";
       }
       if (!custom12 || !cfg12) {
         bodyEl.innerHTML = `<div class="info-block"><div class="info-block-text">Данные Комнаты 12 • Бафф не загружены.</div></div>`;
@@ -485,19 +486,25 @@
 
           <div class="room12-divider"></div>
 
-          <div class="info-block room12-block">
-            <div class="info-block-title room12-block-title">СВЕРХРЕСУРС ПРИ ОБНУЛЕНИИ</div>
-            <div class="info-block-text room12-block-text">${custom12.overcharge}</div>
+          <div class="room12-key-frame">
+            <div class="room12-key-name">${baseKey ? `${baseKey.roman} — ${baseKey.name}` : ""}</div>
           </div>
 
-          <div class="info-block room12-block">
-            <div class="info-block-title room12-block-title">ПРАКТИКА ВОЗВРАТА В БАЛАНС</div>
-            <div class="info-block-text room12-block-text">${custom12.practice}</div>
-          </div>
+          <div class="room12-desc-frame">
+            <div class="room12-item">
+              <div class="room12-item-title">Сверхресурс при обнулении</div>
+              <div class="room12-item-text">${custom12.overcharge}</div>
+            </div>
 
-          <div class="info-block room12-block">
-            <div class="info-block-title room12-block-title">ТОЧКА УСИЛЕНИЯ</div>
-            <div class="info-block-text room12-block-text">${custom12.boost}</div>
+            <div class="room12-item">
+              <div class="room12-item-title room12-item-title--practice">ПРАКТИКА</div>
+              <div class="room12-item-text">${custom12.practice}</div>
+            </div>
+
+            <div class="room12-item">
+              <div class="room12-item-title">Точка усиления</div>
+              <div class="room12-item-text">${custom12.boost}</div>
+            </div>
           </div>
 
           <div class="room12-divider"></div>
@@ -534,6 +541,7 @@
     }
 
     if (titleEl && baseKey) {
+      titleEl.style.display = "";
       titleEl.textContent = `${baseKey.roman} — ${baseKey.name}`;
     }
 
