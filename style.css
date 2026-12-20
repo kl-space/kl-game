@@ -563,10 +563,12 @@ html, body {
 }
 
 .room12-tile-num {
+  font-family: var(--font-sans);
   font-size: 9.5px;
   font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
 .room12-tile-name {
@@ -580,20 +582,13 @@ html, body {
 .room-12-btn.room12-open-tile #room-12-sub {
   margin-top: 6px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.03em;
 }
 
-.room-12-btn.room12-open-tile #room-12-sub .room-roman,
-.room-12-btn.room12-open-tile #room-12-sub .room12-roman {
-  font-size: inherit;
+.room-12-btn.room12-open-tile #room-12-sub .text-lime,
+.room-12-btn.room12-open-tile #room-12-sub .text-cyan {
   font-weight: 800;
-}
-
-.room-12-btn.room12-open-tile #room-12-sub .room-key-name,
-.room-12-btn.room12-open-tile #room-12-sub .room12-key-name {
-  font-size: inherit;
-  font-weight: 700;
 }
 
 /* Сетка 6 открытых комнат Основного этажа */
@@ -635,7 +630,6 @@ html, body {
 
 .room-num {
   font-size: 9.5px;
-  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
@@ -893,17 +887,9 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 76px;
-  padding: 20px 16px 18px;
-  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+  padding: 15px 16px 14px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.18);
   flex-shrink: 0;
-}
-
-.modal-header > div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .modal-title {
@@ -1379,10 +1365,12 @@ html, body {
 }
 
 .room12-tile-num {
+  font-family: var(--font-sans);
   font-size: 9.5px;
   font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
 .room12-tile-name {
@@ -1396,58 +1384,54 @@ html, body {
 .room-12-btn.room12-open-tile #room-12-sub {
   margin-top: 6px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.03em;
 }
 
-.room-12-btn.room12-open-tile #room-12-sub .room-roman,
-.room-12-btn.room12-open-tile #room-12-sub .room12-roman {
-  font-size: inherit;
+.room-12-btn.room12-open-tile #room-12-sub .text-lime,
+.room-12-btn.room12-open-tile #room-12-sub .text-cyan {
   font-weight: 800;
 }
 
-.room-12-btn.room12-open-tile #room-12-sub .room-key-name,
-.room-12-btn.room12-open-tile #room-12-sub .room12-key-name {
-  font-size: inherit;
-  font-weight: 700;
-}
-
-.room12-context-badge {
+.key-modal-context.room12-context-badge {
   color: var(--lime);
-  font-size: 12.5px;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
+  line-height: 1.2;
   margin-bottom: 0;
 }
 
 .room12-sheet {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 8px;
+  gap: 12px;
+  padding-top: 4px;
+  padding-bottom: 10px;
 }
 
 .room12-intro {
   font-size: 12.5px;
   color: #FFFFFF;
-  line-height: 1.5;
+  line-height: 1.52;
+  margin-bottom: 2px;
 }
 
 .room12-divider {
   height: 1px;
-  background: var(--border-cyan);
+  background: rgba(0, 229, 255, 0.34);
   margin: 10px 0;
 }
 
 .room12-key-frame {
   background: var(--bg-deep);
-  border: 1px solid rgba(0, 255, 255, 0.72);
+  border: 1px solid rgba(0, 229, 255, 0.78);
   border-radius: 12px;
-  padding: 11px 13px;
+  padding: 12px 14px;
   box-shadow:
-    0 0 10px rgba(0, 255, 255, 0.28),
-    0 0 22px rgba(0, 255, 255, 0.14),
-    inset 0 0 10px rgba(0, 255, 255, 0.1);
+    0 0 14px rgba(0, 229, 255, 0.28),
+    inset 0 0 12px rgba(24, 197, 216, 0.14);
 }
 
 .room12-key-name {
@@ -1460,16 +1444,15 @@ html, body {
 
 .room12-desc-frame {
   background: var(--bg-deep);
-  border: 1px solid rgba(0, 255, 255, 0.72);
+  border: 1px solid rgba(0, 229, 255, 0.48);
   border-radius: 12px;
-  padding: 12px 13px;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   box-shadow:
-    0 0 10px rgba(0, 255, 255, 0.28),
-    0 0 22px rgba(0, 255, 255, 0.14),
-    inset 0 0 10px rgba(0, 255, 255, 0.1);
+    0 0 10px rgba(0, 229, 255, 0.14),
+    inset 0 0 10px rgba(24, 197, 216, 0.07);
 }
 
 .room12-item-title {
